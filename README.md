@@ -1,7 +1,5 @@
 # Wayv Match
 
-AI-powered influencer-campaign matching platform with personalized brief generation.
-
 ---
 
 ## Setup
