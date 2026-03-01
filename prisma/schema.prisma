@@ -1,0 +1,61 @@
+generator client {
+    provider = "prisma-client-js"
+    output   = "../generated/prisma"
+}
+
+datasource db {
+    provider  = "postgresql"
+    url       = env("DATABASE_URL")
+    directUrl = env("DIRECT_URL")
+}
+
+model Creator {
+    id               String          @id @default(cuid())
+    originalId       String          @unique
+    username         String
+    country          String
+    niches           String[]
+    followers        Int
+    engagementRate   Float
+    avgWatchTime     Float
+    contentStyle     String
+    primaryHookType  String
+    brandSafetyFlags String[]
+    audience         Json
+    lastPosts        Json
+    
+    briefs           AiBrief[]
+}
+
+model Campaign {
+    id                 String        @id @default(cuid())
+    originalId         String        @unique
+    brand              String
+    objective          String
+    targetCountry      String
+    targetGender       String
+    targetAgeRange     String
+    niches             String[]
+    preferredHookTypes String[]
+    minAvgWatchTime    Float
+    budgetRange        Json
+    tone               String
+    doNotUseWords      String[]
+
+    briefs             AiBrief[]
+}
+
+model AiBrief {
+    id               String     @id @default(cuid())
+    campaignId       String
+    creatorId        String
+    outreachMessage  String
+    contentIdeas     Json
+    hooks            Json
+    createdAt        DateTime   @default(now())
+
+    campaign         Campaign   @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+    creator          Creator    @relation(fields: [creatorId], references: [id], onDelete: Cascade)
+
+    @@unique([campaignId, creatorId])
+}

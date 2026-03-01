@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+
+  --color-background-base: var(--background-base);
+  --color-background-surface: var(--background-surface);
+  --color-background-elevated: var(--background-elevated);
+
+  --color-border-subtle: var(--border-subtle);
+  --color-border-light: var(--border-light);
+
+  --color-text-main: var(--text-main);
+  --color-text-muted: var(--text-muted);
+  --color-text-dim: var(--text-dim);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+}
+
+@layer base {
+  :root {
+    --primary: #4f46e5;
+    --primary-hover: #4338ca;
+
+    --background-base: #f8fafc;
+    --background-surface: #ffffff;
+    --background-elevated: #f1f5f9;
+
+    --border-subtle: #e2e8f0;
+    --border-light: #cbd5e1;
+
+    --text-main: #0f172a;
+    --text-muted: #475569;
+    --text-dim: #64748b;
+  }
+
+  .dark {
+    --primary: #6366f1;
+    --primary-hover: #4f46e5;
+
+    --background-base: #000000;
+    --background-surface: #0A0A0A;
+    --background-elevated: #121212;
+
+    --border-subtle: #1F1F1F;
+    --border-light: #2A2A2A;
+
+    --text-main: #FFFFFF;
+    --text-muted: #737373;
+    --text-dim: #525252;
+  }
+}
+
+@layer utilities {
+  .thin-scroll::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  .thin-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .thin-scroll::-webkit-scrollbar-thumb {
+    background: #222;
+    border-radius: 2px;
+  }
+
+  .thin-scroll::-webkit-scrollbar-thumb:hover {
+    background: #333;
+  }
+
+  select.minimal-select {
+    background-position: right 0.5rem center;
+    background-size: 1.25em 1.25em;
+    padding-right: 2rem;
+  }
+
+  .icon-thin {
+    font-variation-settings: 'wght' 200;
+    font-size: 18px;
+  }
+
+  .icon-micro {
+    font-variation-settings: 'wght' 300;
+    font-size: 14px;
+  }
+}
+
+body {
+  background-color: var(--background-base);
+  color: var(--text-main);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-light);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-dim);
+}
